@@ -1,28 +1,37 @@
-# 芒种之前 · 第二幕「冬修之议」
+# 芒种之前 · 都江堰灌区美术素材
 
-冬天来了。作为都江堰灌区的见习调度员，你要根据春季水情和秋收换来的维修名额，决定优先疏通渠道、修复供水管网，还是补好丘陵塘堰。冬修结束后，还有一张农机配件厂的紧急订单等你处理。
+玩家是当代都江堰灌区的一名女性水利调度员。从秋季分水、冬季派工到春季开闸，三幕共用同一位主角和一套水彩手绘界面。
 
-![冬季灌区全景](winter/art/winter.webp)
+**[下载整套素材 ZIP](https://github.com/yuxin907/mangzhong-winter/archive/refs/heads/art-kit.zip)**　·　**[下载人物立绘 ZIP](https://github.com/yuxin907/mangzhong-winter/raw/refs/heads/art-kit/downloads/Characters.zip)**　·　**[下载离线图册与交互样机](https://github.com/yuxin907/mangzhong-winter/raw/refs/heads/art-kit/downloads/Mangzhong.html)**
 
-## 开始游戏
+| 秋水之争 | 春水告急 |
+| --- | --- |
+| ![秋季分水](preview/01-autumn.jpg) | ![春季开闸](preview/04-flow.jpg) |
 
-下载 [单文件离线版](releases/芒种之前-第二幕-冬修之议.html)，保存到本地并用浏览器打开。也可以下载整个仓库并打开 [winter/index.html](winter/index.html)。游戏无需安装依赖，支持鼠标和触屏，推荐横屏体验。
+## 组员怎么用
 
-第一局接续秋季分水结果，平原用水 3 滴，水库蓄水 2 滴，可维修 2 项。点击「水情预报」了解春季情况。右上角菜单的「重新开始」可切换秋季分配结果和水情。
+- **先看效果**　下载上方的单文件离线图册，用浏览器打开，点「试用交互样机」。可以给两地分水、比较冬修方案、拖动木杆开闸，也可以在「情境试用」里处理订单和求水请求。
+- **提取原图**　下载整套 ZIP 后解压，在 `art/` 中按类别取图。单独的人物包沿用 `art/cast/` 路径和文件名，适合替换旧版角色。
+- **分工和接入**　用 [美术清单](美术清单.csv) 分工，查阅 [接入说明](接入说明.md)、[文件与尺寸索引](design/manifest.json) 和 [场景热点坐标](design/hotspots.json)。解压后打开 `美术图册.html` 可查看本地原图，打开 `index.html` 可直接试用样机。
 
-| 工程 | 操作 | 春季收益 |
-| --- | --- | --- |
-| 疏通渠道 | 在淤泥上来回滑动 | 渠道输水上限增加 2 滴 |
-| 修复管网 | 旋转管件，连通进出水口 | 可用新水增加 1 滴 |
-| 修复塘堰 | 拖动石块，填补对应缺口 | 丘陵当地蓄水增加 1 滴 |
+## 角色
 
-## 小组开发
+| 我 · 水利调度员 | 平原农户 | 丘陵农户 | 支渠农户 |
+| :---: | :---: | :---: | :---: |
+| <img src="art/cast/dispatcher.png" alt="女性水利调度员" width="170"> | <img src="art/cast/plain_smile.png" alt="平原农户" width="170"> | <img src="art/cast/hill_worry.png" alt="丘陵农户" width="170"> | <img src="art/cast/neighbor_plead.png" alt="支渠农户" width="170"> |
 
-- [小组接入说明](小组接入说明.txt) 介绍第一幕跳转参数、存档结构和第三幕读取方式。
-- [小组接入包](releases/冬修之议-小组接入包.zip) 包含第二幕源码、素材、说明和数值测试。
-- [winter/game.js](winter/game.js) 实现游戏交互和存档，[winter/rules.js](winter/rules.js) 定义数值和剧情，[winter/style.css](winter/style.css) 管理页面布局。
-- 在仓库根目录运行 `node verify.cjs`，检查 3 种水情、2 种分水方案和 3 种工程组合，共 18 种情况。
+## 147 个独立素材
 
-本仓库只包含第二幕。结算页可导出春灌记录，供第三幕读取。冬季申请的订单会保留为待审批状态。
+| 目录 | 文件数 | 内容 |
+| --- | ---: | --- |
+| [地图](art/maps/) | 4 | 秋、冬、春与开场长卷 |
+| [局部场景](art/scene/) | 13 | 渠首、渠道、农田、水闸、工厂、调度室 |
+| [人物立绘](art/cast/) | 12 | 透明背景角色和表情 |
+| [道具](art/props/) | 16 | 水滴、批件、法典、工程道具 |
+| [可操作图层](art/controls/) | 49 | 田块状态与蒙版、管件、木闸杆、闸板 |
+| [界面](art/ui/) | 45 | 界面面板、按钮、图标、法典印章 |
+| [特效](art/fx/) | 8 | 水流序列帧、光晕、涟漪与落叶 |
 
-冬季场景和题字参照小组提供的第一幕录屏制作，法典封面和水滴取自该录屏。使用的 Noto Serif CJK SC 字体子集附有[授权说明](winter/art/font-license.txt)。
+[全部画面预览](preview/) · [水情推演](design/水情推演.csv)
+
+本分支是独立的美术交付包。交互样机用于检查画面与操作反馈，完整关卡和存档尚待接入。地图为玩法示意。原有第二幕工程仍在 [main 分支](https://github.com/yuxin907/mangzhong-winter/tree/main)。

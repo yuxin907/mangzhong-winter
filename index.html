@@ -1,0 +1,216 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>芒种之前 · 交互美术样机</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#213935}body{color:#38291c;font:600 18px 'Kaiti SC',STKaiti,KaiTi,'Noto Serif CJK SC',serif}#wrap{width:1280px;height:720px;position:absolute;top:50%;left:50%;transform-origin:center;overflow:hidden;background:radial-gradient(ellipse at center,#fff5df,#f5e4c6 95%);user-select:none;-webkit-user-select:none;touch-action:none}img{pointer-events:none;vertical-align:middle;object-fit:contain}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;transition:filter .2s}button:enabled:hover{filter:brightness(1.1) drop-shadow(0 2px 3px #b27e48aa)}button:disabled{cursor:auto}button:focus-visible{outline:3px solid #a94327;outline-offset:1px}button:active{filter:brightness(.91)}
+h1,h2,h3,p{margin:0}h2{font-size:23px;letter-spacing:2px}h3{font-size:20px}p{line-height:1.82}small{font-size:15px}.dark{color:#fff5df}.red{color:#a33d26}.jade{color:#24534b}.muted{color:#846d52}.row{display:flex;align-items:center;justify-content:center;gap:9px}.col{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}.between{justify-content:space-between}.abs{position:absolute}.full{width:100%;height:100%;object-fit:fill}.box{background-size:100% 100%;background-repeat:no-repeat}.flat{border:1px solid #b6986d;border-radius:9px;background:#ffefd6c7;padding:12px}.label{white-space:nowrap;padding:4px 12px 6px;font-size:18px;filter:drop-shadow(0 2px 2px #2f200c40)}.bubble{display:flex;align-items:center;text-align:left;padding:5px 13px 5px 2px;height:83px;border-radius:39px 26px 26px 39px;background:#fff2dbeF;border:2px solid #997149;box-shadow:0 3px 0 #54311a35;font-size:16px;line-height:1.35;gap:4px}.bubble img{width:70px;height:70px;object-fit:contain;border-radius:40%}.bubble b{font-size:17px}.tiny{font:600 15px Georgia,serif;display:flex;align-items:center;justify-content:center}.band{padding:5px 10px;letter-spacing:2px;background:linear-gradient(90deg,#e7cc9e99,#dbcba266);border-radius:3px;font-size:19px}.btn{min-height:40px;font-size:18px;min-width:113px;padding:5px 17px 6px}.point{transform:translate(-50%,-50%);position:absolute}.mappic{border-radius:13px;overflow:hidden;border:1px solid #a68456}.section{padding:21px 18px}.topnav{width:155px;height:43px;font-size:17px}.circle{border:1.5px solid #856342;border-radius:50%;padding:3px;line-height:1;background:#ffefd5;min-width:32px;min-height:32px}.notice{padding:10px;border-radius:7px;background:#fae3b6;line-height:1.55}.drag{cursor:grab;touch-action:none}.ghost{position:absolute;z-index:55;transform:translate(-50%,-50%);width:45px;height:52px;pointer-events:none;filter:drop-shadow(0 5px 6px #42332b66)}.lift{animation:lift 2.4s ease-in-out infinite}.stamp{animation:stamp .4s ease-out}.pulse{animation:pulse 1.8s infinite alternate}@keyframes stamp{0%{transform:scale(2);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes lift{50%{translate:0 -5px}}@keyframes pulse{to{opacity:.55}}.shade{position:absolute;left:0;top:0;right:0;bottom:0;background:#17282399;display:grid;place-items:center;z-index:40}.modal{position:relative;width:725px;padding:36px 46px}.modal p{margin:13px 0}.dynamic{pointer-events:none;position:absolute;left:0;top:0;right:0;bottom:0}.bar{height:19px;border-radius:6px;background:#e2d5bc;box-shadow:inset 0 1px 3px #78623c40;overflow:hidden;position:relative;width:147px;text-align:center;font:600 14px/19px Georgia}.bar i{position:absolute;height:100%;background:#87af87;left:0;top:0}.bar b{position:relative}.topbtn{background:#433d33;border-radius:30px;color:#faebcf;padding:6px 12px;font-size:16px}.work{font-size:17px;gap:6px;width:275px;height:142px;padding:8px}.work.on{background:#e0ebcf;box-shadow:0 0 0 2px #4c796a}.work img{object-fit:cover;border-radius:5px}.gate{overflow:hidden;background:#203d43}.gate img{position:absolute;left:0;width:100%;height:100%;object-fit:fill}.note{font-size:16px;line-height:1.65}.seal{font-size:13px;color:#fff5df;letter-spacing:0;background:#a53424;border:2px solid #e6af7d;line-height:1.2;padding:2px;border-radius:4px;display:inline-block;vertical-align:middle}#leverPad{touch-action:none;cursor:grab}.dialog{border-left:1px solid #b69d70;padding-left:19px}#paper{left:0;top:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:.12;position:absolute;z-index:60} @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.dark img[src*="ic_"]{filter:brightness(0) invert(.92)}.btn{white-space:nowrap}.row>button{flex-shrink:0}.row[style*="justify-content:start"]{justify-content:flex-start!important}.gap20{width:143px;justify-content:space-between}.spread{justify-content:space-evenly}.full{display:block}.row small{flex-shrink:0}.topnav{width:151px}#state{padding:8px 7px}.band{white-space:nowrap}.topbtn{margin:0 2px}.bubble{padding-left:4px}.bubble div{margin-left:5px}.work{width:265px}.work img{margin:2px auto}.section .col button{margin:3px 0}.section .col p{margin:7px 0}.section .col .btn{padding-left:8px;padding-right:8px}.work+.work{margin-left:4px}.work+.col{margin-left:6px}.section .col .btn.dark{color:#fff9e5}.section .col .btn:focus-visible{outline-offset:2px}.topnav{margin:0 2px}.btn{margin:0 1px}#face{margin:0 5px}.gate #fall{width:125%;left:-12%;top:6%;height:110%}.gate{background:#285c70}#paper{opacity:.08}.dark .lit{filter:brightness(0) invert(.93)}</style><div id="wrap"><div id="root"></div><svg id="paper" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+<script>
+const assets={"autumn":"art/maps/autumn.png","winter":"art/maps/winter.png","spring":"art/maps/spring.png","panorama":"art/maps/panorama.png","fish":"art/scene/fish.png","sand":"art/scene/sand.png","mouth":"art/scene/mouth.png","canal":"art/scene/canal.png","pump":"art/scene/pump.png","pond":"art/scene/pond.png","factory":"art/scene/factory.png","office":"art/scene/office.png","counter":"art/scene/counter.png","sluice":"art/scene/sluice.png","branch":"art/scene/branch.png","hill":"art/scene/hill.png","ending":"art/scene/ending.png","dispatcher":"art/cast/dispatcher.png","plain_worry":"art/cast/plain_worry.png","plain_smile":"art/cast/plain_smile.png","hill_worry":"art/cast/hill_worry.png","hill_smile":"art/cast/hill_smile.png","manager":"art/cast/manager.png","neighbor_plead":"art/cast/neighbor_plead.png","crew_guide":"art/cast/crew_guide.png","granny_request":"art/cast/granny_request.png","elder_cheer":"art/cast/elder_cheer.png","aide_note":"art/cast/aide_note.png","boss_order":"art/cast/boss_order.png","drop":"art/props/drop.png","book_open":"art/props/book_open.png","book_closed":"art/props/book_closed.png","seal":"art/props/seal.png","letter":"art/props/letter.png","application":"art/props/application.png","approved":"art/props/approved.png","sign":"art/props/sign.png","mud":"art/props/mud.png","rock":"art/props/rock.png","pipe":"art/props/pipe.png","elbow":"art/props/elbow.png","gear":"art/props/gear.png","truck":"art/props/truck.png","harvest":"art/props/harvest.png","seedling":"art/props/seedling.png","lever":"art/controls/lever.png","gate":"art/controls/gate.png","fall":"art/controls/fall.png","wave":"art/controls/wave.png","dry":"art/controls/dry.png","watered":"art/controls/watered.png","grown":"art/controls/grown.png","station":"art/controls/station.png","tree_autumn":"art/controls/tree_autumn.png","tree_winter":"art/controls/tree_winter.png","tree_spring":"art/controls/tree_spring.png","barn":"art/controls/barn.png","sluice_board":"art/controls/sluice_board.png","panel":"art/ui/panel.svg","tray":"art/ui/tray.svg","card":"art/ui/card.svg","toast":"art/ui/toast.svg","tag":"art/ui/tag.svg","plot":"art/ui/plot.svg","record":"art/ui/record.svg","btn_hot":"art/ui/btn_hot.svg","nav_hot":"art/ui/nav_hot.svg","btn_primary":"art/ui/btn_primary.svg","nav_primary":"art/ui/nav_primary.svg","btn_light":"art/ui/btn_light.svg","nav_light":"art/ui/nav_light.svg","btn_disabled":"art/ui/btn_disabled.svg","nav_disabled":"art/ui/nav_disabled.svg","bubble":"art/ui/bubble.svg","ic_ok":"art/ui/ic_ok.svg","ic_close":"art/ui/ic_close.svg","ic_plus":"art/ui/ic_plus.svg","ic_minus":"art/ui/ic_minus.svg","ic_lock":"art/ui/ic_lock.svg","ic_info":"art/ui/ic_info.svg","ic_rewind":"art/ui/ic_rewind.svg","ic_alert":"art/ui/ic_alert.svg","ic_hourglass":"art/ui/ic_hourglass.svg","ic_map":"art/ui/ic_map.svg","ic_tool":"art/ui/ic_tool.svg","ic_book":"art/ui/ic_book.svg","ic_log":"art/ui/ic_log.svg","ic_sound":"art/ui/ic_sound.svg","ic_back":"art/ui/ic_back.svg","ic_arrow":"art/ui/ic_arrow.svg","ic_save":"art/ui/ic_save.svg","ic_cursor":"art/ui/ic_cursor.svg","ic_rain":"art/ui/ic_rain.svg","ic_sun":"art/ui/ic_sun.svg","ic_silt":"art/ui/ic_silt.svg","ic_tally":"art/ui/ic_tally.svg","ic_drop_empty":"art/ui/ic_drop_empty.svg","ic_split":"art/ui/ic_split.svg","ic_fix":"art/ui/ic_fix.svg","ic_permit":"art/ui/ic_permit.svg","ic_order":"art/ui/ic_order.svg","ic_justice":"art/ui/ic_justice.svg","tile_straight":"art/controls/tile_straight.svg","tile_turn":"art/controls/tile_turn.svg","arc":"art/controls/arc.svg","breach":"art/controls/breach.svg","stream_0":"art/fx/stream_0.svg","stream_1":"art/fx/stream_1.svg","stream_2":"art/fx/stream_2.svg","stream_3":"art/fx/stream_3.svg","halo":"art/fx/halo.svg","ripple":"art/fx/ripple.svg","leaf":"art/fx/leaf.svg","p1_mask":"art/controls/p1_mask.svg","p1_wet":"art/controls/p1_wet.svg","p1_green":"art/controls/p1_green.svg","p2_mask":"art/controls/p2_mask.svg","p2_wet":"art/controls/p2_wet.svg","p2_green":"art/controls/p2_green.svg","p3_mask":"art/controls/p3_mask.svg","p3_wet":"art/controls/p3_wet.svg","p3_green":"art/controls/p3_green.svg","waterway":"art/fx/waterway.svg","seal_ring":"art/ui/seal_ring.svg","c1_mask":"art/controls/c1_mask.svg","c1_wet":"art/controls/c1_wet.svg","c1_green":"art/controls/c1_green.svg","c2_mask":"art/controls/c2_mask.svg","c2_wet":"art/controls/c2_wet.svg","c2_green":"art/controls/c2_green.svg","c3_mask":"art/controls/c3_mask.svg","c3_wet":"art/controls/c3_wet.svg","c3_green":"art/controls/c3_green.svg","c4_mask":"art/controls/c4_mask.svg","c4_wet":"art/controls/c4_wet.svg","c4_green":"art/controls/c4_green.svg","c5_mask":"art/controls/c5_mask.svg","c5_wet":"art/controls/c5_wet.svg","c5_green":"art/controls/c5_green.svg","map_p1_green":"art/controls/map_p1_green.svg","map_p2_green":"art/controls/map_p2_green.svg","map_p3_green":"art/controls/map_p3_green.svg","map_c1_green":"art/controls/map_c1_green.svg","map_c2_green":"art/controls/map_c2_green.svg","map_c3_green":"art/controls/map_c3_green.svg","map_c4_green":"art/controls/map_c4_green.svg","map_c5_green":"art/controls/map_c5_green.svg"},rules={
+  "autumn": {
+    "total": 5,
+    "minimumEach": 2,
+    "slotsByPlain": {
+      "2": 1,
+      "3": 2
+    }
+  },
+  "weather": {
+    "渠道淤积": [
+      7,
+      1
+    ],
+    "平水": [
+      7,
+      3
+    ],
+    "春旱": [
+      6,
+      3
+    ]
+  },
+  "repair": {
+    "canal": {
+      "capacity": 2
+    },
+    "pump": {
+      "newWater": 1
+    },
+    "pond": {
+      "local": 1
+    }
+  },
+  "demand": {
+    "plain": 3,
+    "hill": 5,
+    "factory": 1,
+    "extra": 1
+  },
+  "chapters": [
+    "分水有度",
+    "节水有方",
+    "用水有据",
+    "调水有序",
+    "违法有责"
+  ],
+  "lever": {
+    "minDegrees": -30,
+    "maxDegrees": 30,
+    "trigger": 0.82,
+    "millisecondsPerDrop": 1050
+  }
+}
+;
+const $=s=>document.querySelector(s),root=$('#root'),wrap=$('#wrap');
+let scale=1;function fit(){scale=Math.min(innerWidth/1280,innerHeight/720);wrap.style.transform='translate(-50%,-50%) scale('+scale+')'}fit();onresize=fit;
+let tab=1,f=2,r=2,w='渠道淤积',fix=[],scene='panorama',timer,drag,note='',book=false,slot=0;
+const keys=['canal','pump','pond'], jobs=['疏通渠道','修复管网','修复塘堰'], gains=['过渠上限 ＋2','可用新水 ＋1','丘陵塘水 ＋1'];
+const img=(id,width=32,height=width,cls='')=>'<img draggable="false" class="'+cls+'" src="'+assets[id]+'" width="'+width+'" height="'+height+'">';
+const bg=id=>'background-image:url('+assets[id]+');',at=(x,y,W,H)=>'left:'+x+'px;top:'+y+'px;'+(W?'width:'+W+'px;':'')+(H?'height:'+H+'px;':'');
+function box(id,x,y,W,H,html='',cls='',a=''){return '<div class="box abs '+cls+'" style="'+at(x,y,W,H)+(id?bg(id):'')+'" '+a+'>'+html+'</div>'}
+function btn(txt,fn,fl='primary',w=0,attr=''){return '<button class="box btn '+(['hot','primary'].includes(fl)?'dark':'')+'" style="'+bg('btn_'+fl)+(w?'width:'+w+'px':'')+'" '+attr+' onclick="'+fn+'">'+txt+'</button>'}
+function tag(name,x,y,W=0,fn='',args=''){return '<button class="point label box" '+(fn?'onclick="'+fn+'"':'disabled')+' '+args+' style="'+at(x,y,W)+bg('tag')+'">'+name+'</button>'}
+function dots(n,amt=0,id=''){return '<div class="row" style="gap:5px;height:38px">'+Array.from({length:Math.max(amt,n)},(_,i)=>'<span '+(i<n&&id?'data-drag="'+id+'" class="drag"':'')+'>'+img(i<n?'drop':'ic_drop_empty',24,31)+'</span>').join('')+'</div>'}
+const left=()=>rules.autumn.total-f-r,slots=()=>rules.autumn.slotsByPlain[f]||0,valid=()=>left()===0&&Math.min(f,r)>=rules.autumn.minimumEach&&slots()>0,sel=id=>+fix.includes(id)
+function plan(){
+ const [inflow,limit]=rules.weather[w],D=rules.demand,R=rules.repair;
+ let water=inflow+sel('pump')*R.pump.newWater,cap=limit+sel('canal')*R.canal.capacity,near=sel('pond')*R.pond.local,need=D.hill-r-near,total=need+D.plain+D.factory;
+ return {water,cap,near,need,total,ok:water>=total&&need<=cap,balance:water-total}
+}
+function pop(title,html){closePop();root.insertAdjacentHTML('beforeend','<div class="shade" onclick="if(event.target===this)closePop()"><div class="box modal" style="'+bg('card')+'"><button class="abs circle" style="right:25px;top:23px" onclick="closePop()">'+img('ic_close',21)+'</button><h2>'+title+'</h2><div style="margin-top:18px">'+html+'</div></div></div>')}
+function closePop(){$('.shade')?.remove()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()})
+function help(){pop('交互美术样机','<p>顶部可直接切换画面。秋水可以拖动，或点加减号重新分。冬季点工程卡看水情变化。春天按住木杆向下拉，也能点按开闸。</p><p>样机用来检查插画、文字和操作反馈。序幕是看景模式，冬修展示选址预测，春灌演示三块平原田。底部可以试用两个情境。结局复盘仅推演水量。</p><p class="muted">横屏效果最佳。演示中的水量与法典仅用于游戏设计。</p>')}
+function codex(){pop('治水法典 · 五个情境',rules.chapters.map((v,i)=>'<div class="row" style="justify-content:start;margin:17px 0">'+img('ic_'+['split','fix','permit','order','justice'][i],36)+'<b class="red">'+v+'</b>　'+['分水时，也要想到明年离水远的田。','清淤提高通水能力，修管减少损失。','把追加需求送去申请，等待批复。','接到供水指令，按量开闸。','有临时需求，先请调度室协调。'][i]+'</div>').join('')+'<small class="muted">篇章预览 · 正式版另记首次选择和提示后修正。</small>')}
+function head(){
+return box('',24,3,224,64,'<h1 style="font-size:33px;letter-spacing:4px">芒种之前 <span class="seal">灌<br>区</span></h1><small style="letter-spacing:2px">都江堰水利普法研学</small>')+box('',251,12,818,45,['序幕 · 云游古堰','第一幕 · 秋水之争','冬修之议','春水告急','结局复盘'].map((a,i)=>'<button class="box topnav '+(i===tab?'dark':'')+'" style="'+bg('nav_'+(i===tab?'hot':'light'))+'" onclick="go('+i+')">'+a+'</button>').join(''),'row')+box('',1074,12,193,43,'<button class="topbtn" onclick="codex()">'+img('book_open',29)+' 治水法典</button><button aria-label="样机说明" class="topbtn" onclick="help()">？</button>','row')}
+function profile(){return '<div class="row" style="justify-content:start;gap:4px">'+img('dispatcher',99,115)+'<div><h2>我</h2><small style="font-size:14px;white-space:nowrap">水利调度员</small></div></div>'}
+const check=(t,b)=>'<div class="row" style="justify-content:start;font-size:16px;margin:11px 0;gap:5px"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #a58558;border-radius:4px">'+(b?img('ic_ok',17):'')+'</span>'+t+'</div>'
+function bottom(){return box('',239,666,1027,49,[[1,'map','地图总览'],[2,'tool','工程卡'],[5,'book','治水法典'],[4,'log','决策记录']].map(([i,k,t])=>btn(img('ic_'+k,24,24,'lit')+' '+t,i===5?'codex()':'go('+i+')',tab===i?'primary':'light',164)).join('')+btn('情境试用　›','events(0)','hot',158)+'<small class="muted" style="margin-left:auto">美术样机　·　横屏</small>','row')}
+function bubble(id,t,words,x,y,to){return '<button style="'+at(x,y,216)+'" class="bubble abs" onclick="talk('+to+')">'+img(id,70)+'<div><b>'+t+'</b><br>'+words+'</div></button>'}
+function talk(i){pop(['平原农户','丘陵农户','企业代表'][i],'<p>'+['再浇一回，稻谷就能收得更足些。冬天也能多请一班人来修渠。','咱这儿离渠远。今天多存一滴，春天就少从主渠送一滴。','春耕前要赶制一批配件。先留好基本生产用水，追加订单另办申请。'][i]+'</p>')}
+function numbers(){return [[135,92,'黑龙滩水库'],[478,75,'调度室'],[871,71,'丘陵灌区 · 五块田'],[403,287,'平原灌区 · 三块田'],[637,214,'主渠水闸'],[869,379,'农机配件厂']].map(([x,y,t],i)=>tag(t,x,y,0,i===0?'change(1,1)':i===3?'change(0,1)':i===5?'talk(2)':i===2?'talk(1)':i===1?'guide()':'go(3)',i===0?'data-zone="1"':i===3?'data-zone="0"':'')).join('')+[[252,353],[408,353],[552,353],[727,128],[815,128],[901,128],[765,184],[869,184]].map(([x,y],i)=>box('plot',x-17,y-13,36,25,i<3?'P'+(i+1):'C'+(i-2),'tiny')).join('')}
+function guide(){pop('秋水分配','<p>手中共 '+rules.autumn.total+' 滴，平原、水库各至少留 '+rules.autumn.minimumEach+' 滴。把水滴拖到两张分配卡或地图上的平原、水库，按减号可以取回。</p><p>平原多一滴，秋收可多支持一项冬修。水库多一滴，丘陵春灌就少依赖一滴新水。</p>')}
+function change(k,d,from=2){
+ if(d>0&&k===from)return;
+ let a=[f,r,left()];note='';
+ if(d===1&&a[from]>0){a[k]++;a[from]--}else if(d<0&&a[k]>0){a[k]--;a[2]++}else{note='先按减号收回一滴，再分配。'}
+ if(Math.max(a[0],a[1])>rules.autumn.total-rules.autumn.minimumEach)note=a[0]>a[1]?'丘陵明春还缺水，给水库留两滴吧。':'平原的庄稼还等着水呢。'
+ if(f!==a[0]||r!==a[1])fix=[];f=a[0];r=a[1];render()}
+function allocation(){
+ let unit=(k,v,title,pic)=>'<div data-zone="'+k+'" class="col flat" style="height:111px;width:211px;gap:0"><div>'+img(pic,31)+' '+title+'</div>'+dots(v,3,k+'')+'<div class="row gap20" style="gap:20px"><button aria-label="'+title+'减少" onclick="change('+k+',-1)" class="circle">'+img('ic_minus',21)+'</button><b>'+v+' 滴</b><button aria-label="'+title+'增加" onclick="change('+k+',1)" class="circle">'+img('ic_plus',21)+'</button></div></div>'
+ return box('panel',7,90,219,533,profile()+'<div class="band">本幕目标</div>'+check('平原至少分到 2 滴',f>=2)+check('水库至少蓄起 2 滴',r>=2)+check('分完手中所有秋水',left()===0)+'<div class="band">'+img('ic_book',23)+' 分水有度</div><p class="note" style="margin:13px 0;height:87px">'+(note||'多浇田，冬天能多修一处。多蓄水，春天就少靠渠道输水。')+'</p>'+btn('查看规则　›','guide()','hot',155),'section')+
+ box('',231,65,1040,427,'<img src="'+assets.autumn+'" class="full">'+numbers()+bubble(f>=3?'plain_smile':'plain_worry','平原农户',f>=3?'这下秋收有盼头啦！':'再浇一回，秋收就有盼头了。',24,210,0)+bubble(r>=3?'hill_smile':'hill_worry','丘陵农户',r>=3?'明春心里有底了。':'明年的秧苗，还得靠今天存水。',301,116,1),'mappic')+
+ box('tray',229,487,1045,174,'<h3 style="margin:11px 25px 3px">分配秋水　<small class="muted">拖动水滴，或点按加减号调整</small></h3><div class="row spread" style="gap:15px"><div data-zone="2" class="flat col" style="height:111px;width:215px"> '+dots(left(),rules.autumn.total,'2')+'可分配　'+left()+' / '+rules.autumn.total+' 滴</div>'+unit(0,f,'平原灌区','harvest')+unit(1,r,'水库蓄水','wave')+'<div style="margin-left:5px" class="dialog"><p class="note">冬修名额　<span class="jade">'+(valid()?slots()+' 项':'待分配')+'</span><br>留给明春　'+r+' 滴</p>'+btn(valid()?'确认分配　›':'请完成分配',valid()?'go(2)':'guide()',valid()?'hot':'disabled',200)+'</div></div>')+bottom()+box('',9,618,204,105,img('harvest',80,90)+img('barn',110,93),'row')
+}
+function pick(i){if(sel(keys[i]))fix=fix.filter(a=>a!==keys[i]);else if(fix.length<slots())fix.push(keys[i]);else return pop('冬修名额已用完','<p>点一下已选工程可以撤销，再看看换一项会怎样。</p>');render()}
+function weather(i){w=Object.keys(rules.weather)[i];render()}
+function winter(){
+ let p=plan(),status=!valid()?'请先完成秋水分配':(p.need>p.cap?'渠道还差 '+(p.need-p.cap)+' 滴运力':p.balance<0?'新水还缺 '+(-p.balance)+' 滴':'基本用水有保障');
+ return box('panel',7,80,219,570,profile()+'<div class="band">冬修之议</div><div class="row" style="margin:8px 0">'+img('crew_guide',66,65)+'<div class="note" style="font-size:15px;margin-left:5px">维修师傅<br>等我派工</div></div><div class="band" style="margin:10px 0">春季预报</div><div class="col">'+Object.keys(rules.weather).map((v,i)=>btn(v,'weather('+i+')',v===w?'primary':'light',164)).join('')+'</div><p style="margin-top:17px">秋蓄水　'+r+' 滴<br>冬修　'+fix.length+' / '+slots()+' 项</p>'+btn('返回分水','go(1)','light',164),'section')+
+ box('',231,65,1040,427,'<img src="'+assets.winter+'" class="full">'+keys.map((k,i)=>tag((sel(k)?'✓ ':'')+jobs[i],[328,807,708][i],[241,325,120][i],0,'pick('+i+')')).join('')+box('card',17,16,262,160,'<h3>'+img('ic_'+({平水:'rain',春旱:'sun',渠道淤积:'silt'})[w],27)+' '+w+'</h3><p class="note">可用新水 '+p.water+' 滴　需 '+p.total+' 滴<br>过渠上限 '+p.cap+' 滴　需 '+p.need+' 滴</p><div class="'+(p.ok?'jade':'red')+'">'+status+'</div>','section'),'mappic')+
+ box('tray',230,488,1042,174,keys.map((k,i)=>'<button class="col flat work '+(sel(k)?'on':'')+'" onclick="pick('+i+')">'+img(k,212,66)+'<b>'+(sel(k)?'✓ ':'')+jobs[i]+'</b><small>'+gains[i]+'</small></button>').join('')+'<div class="col"><small>可随时改选</small>'+btn('春灌试放','go(3)','hot',135)+'</div>','row')+bottom()
+}
+let progress=0,level=0,flowing=false;
+const D=rules.demand,G=rules.lever
+function spring(){
+ let p=plan()
+ return box('panel',6,85,214,620,profile()+'<div class="band">本幕任务</div>'+check('按指令开闸送水',progress>0)+check('灌溉三块平原田',progress>=3)+check('到量自动关闸',progress>=3)+'<hr style="border:0;border-top:1px solid #bb9f73;margin:19px 0"><h3>'+img('ic_book',27)+'　调度指令</h3><div class="col" style="margin-top:17px">'+btn('已取得有效指令','codex()','primary',172)+'<p style="text-align:center">平原灌区　P1–P3<br>计划输水　3 滴<br>可用新水　'+p.water+' 滴</p>'+img('seedling',57)+btn('支渠求水','events(1)','light',164)+'</div>','section')+
+ box('',225,65,789,491,'<img class="full" src="'+assets.sluice+'"><div id="channel" class="dynamic" style="'+bg('waterway')+'background-size:100% 100%"></div>'+box('',473,144,216,132,'<img id="fall" src="'+assets.fall+'"><img id="board" src="'+assets.sluice_board+'">','gate')+box('',431,242,289,94,'<img id="foam" class="full" src="'+assets.stream_0+'">')+tag('平原水闸',588,75,134,'release()')+[0,1,2].map((_,i)=>'<div class="dynamic" id="plant'+i+'" style="background-size:100% 100%"></div>'+tag('P'+(i+1),[162,389,618][i],405,60)).join(''),'mappic')+
+ box('toast',225,560,789,144,'<img id="face" style="width:126px;height:118px" src="'+assets.plain_worry+'"><div style="width:344px"><h3>平原农户</h3><p class="note" id="line"></p></div><div class="col" style="width:241px"><div id="state" style="'+bg('btn_primary')+'text-align:center;width:165px" class="box btn dark"></div><small id="summary"></small></div>','row')+
+ box('panel',1019,65,255,316,'<h3>调度信息</h3><p style="margin:8px 0;font-size:17px">'+img('drop',26)+'　当前新水　<span id="remain">'+p.water+'</span> 滴<br>'+img('wave',26)+'　计划输水　3 滴<br>'+img('seedling',26)+'　灌溉范围　P1–P3</p><div class="band">灌溉进度</div>'+[0,1,2].map((v,i)=>'<div class="row" style="margin:9px 0"><span class="box tiny" style="width:42px;height:27px;'+bg('plot')+'">P'+(i+1)+'</span><div class="bar"><i id="fill'+i+'"></i><b id="pc'+i+'"></b></div></div>').join(''),'section')+
+ box('panel',1019,387,255,317,'<h3 style="text-align:center">水闸控制</h3>'+box('arc',17,43,218,188,'<img id="stick" src="'+assets.lever+'" style="position:absolute;left:20px;top:74px;width:169px;height:40px;object-fit:fill;transform-origin:18px 20px"><span class="abs red" style="right:11px;top:1px">关</span><span class="abs jade" style="right:11px;bottom:1px">开</span>','','id="leverPad" role="button" aria-label="拖动或点按开闸" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \')release()"')+box('',25,222,205,80,'<span id="angle"></span>'+btn('按住木杆向下拖','release()','hot',183,'id="pull"'),'col'),'section')
+}
+function paint(t=0){
+ if(tab!==3)return
+ let done=progress>=3,a=G.minDegrees+(G.maxDegrees-G.minDegrees)*level,n=Math.floor(progress)
+ $('#stick').style.transform='rotate('+a+'deg)';$('#angle').innerText=Math.round(level*100)+'%　开度'
+ $('#board').style.transform='translateY('+(-level*83)+'%)';$('#fall').style.opacity=level
+ $('#channel').style.opacity=level;$('#foam').style.opacity=level;let frame='stream_'+(Math.floor(t/125)%4);if($('#foam').dataset.f!==frame){$('#foam').src=assets[frame];$('#foam').dataset.f=frame}
+ for(let i=0;i<3;i++){let pct=Math.min(100,Math.floor(Math.max(0,progress-i)*100));$('#fill'+i).style.width=pct+'%';$('#pc'+i).textContent=pct+'%';let s=pct===100?'green':pct>0?'wet':'';let node=$('#plant'+i);if(node.dataset.s!==s){node.dataset.s=s;node.style.backgroundImage=s?'url('+assets['p'+(i+1)+'_'+s]+')':'none'}node.style.opacity=pct===100?1:Math.min(1,pct*.025)}
+ $('#remain').textContent=plan().water-n;$('#summary').textContent='已输 '+n+' 滴　·　完成灌溉 '+n+' 块田';$('#state').textContent=done?'供水完成':flowing?'正在输水':'等待开闸'
+ $('#line').textContent=done?'水来啦！三块田都能插秧了。':flowing?'水沿着田埂下来了，看，秧苗都立起来了。':'水闸一开，田里就能进水。赶上这场春灌，今年就有盼头了！'
+ if(done){$('#face').src=assets.plain_smile;$('#pull').textContent='重放春灌'}
+}
+function release(){
+ if(flowing||tab!==3)return
+ if(progress>=3){go(3);return}
+ flowing=true;let t0=performance.now(),initial=level
+ function tick(t){
+ if(tab!==3)return;const dt=t-t0;
+ level=initial+(1-initial)*Math.min(1,dt/300);progress=Math.max(0,Math.min(3,(dt-320)/G.millisecondsPerDrop))
+ if(progress>=3){level=Math.max(0,1-(dt-320-G.millisecondsPerDrop*3)/380)}
+ paint(t)
+ if(level<=0&&progress>=3){flowing=false;return}
+ timer=requestAnimationFrame(tick)}
+ timer=requestAnimationFrame(tick)
+}
+function intro(){return box('',19,78,1242,624,'<img src="'+assets[scene]+'" class="full" style="object-fit:cover;object-position:50% 49%">'+box('card',18,19,355,156,'<h2>云游古堰</h2><p style="font-size:17px;margin-top:8px">'+({panorama:'距离芒种还有八个月。<br>轻触水滴，随岷江去看看。',fish:'江水遇到鱼嘴，一分为二。<br>沿内江往下游走。',sand:'飞沙堰让多余的江水夹着泥沙，<br>越过低堰，回到外江。',mouth:'水流穿过宝瓶口。<br>今天，轮到我在调度室值班了。'})[scene]+'</p>','section')+'<button aria-label="下一景" class="point box lift" style="'+at(621,305,108,108)+bg('halo')+'" onclick="advance()">'+img('drop',55,70)+'</button>'+box('',0,548,1242,60,['鱼嘴 · 分水','飞沙堰 · 排沙','宝瓶口 · 引水'].map((t,i)=>btn(t,'jump('+i+')',scene===['fish','sand','mouth'][i]?'primary':'light',188)).join('')+btn('进入秋季　›','go(1)','hot',189),'row'),'mappic')}
+function advance(){let i=['panorama','fish','sand','mouth'].indexOf(scene);if(i===3)go(1);else jump(i)}
+function jump(i){scene=['fish','sand','mouth'][i];render()}
+function report(){let p=plan()
+return box('',20,77,1240,620,'<img class="full" src="'+assets.spring+'">'+(valid()?['p1','p2','p3','c1','c2','c3','c4','c5'].slice(0,3+Math.min(5,r+p.near+Math.min(p.cap,Math.max(0,p.water-4)))).map(k=>'<img class="dynamic full" src="'+assets['map_'+k+'_green']+'">').join(''):'')+box('card',30,27,495,565,'<h2>我的治水记录　<small class="muted">推演预览</small></h2><p style="margin:12px 0">秋水　平原 '+f+' 滴　水库 '+r+' 滴<br>水情　'+w+'<br>工程　'+(fix.map(a=>jobs[keys.indexOf(a)]).join('、')||'未选')+'</p><div class="band">春灌预测</div><p style="margin:12px 0">新水　可用 '+p.water+' 滴　基本需求 '+p.total+' 滴<br>过渠　能送 '+p.cap+' 滴　丘陵需要 '+p.need+' 滴</p><div class="notice">'+(!valid()?'回到秋季，先把秋水分好。':!p.ok?[(p.cap<p.need?'清淤或蓄水能缓解输水瓶颈。':''),(p.balance<0?'修管或修塘能减轻新水缺口。':'')].join(''):p.balance>0?'基本需求可满足。若取得批复，且调度允许，可再供一滴用于追加订单。':'刚好满足基本需求，暂时没有富余水量。')+'</div><p style="margin:15px 0" class="note">这里只演算资源。正式结局还会读取工厂是否开工、订单是否获批和求水事件的处理记录。</p><div class="row">'+btn('调整工程','go(2)','primary',182)+btn('再分一次','reset()','hot',182)+'</div>','section')+box('card',713,355,488,228,'<h3>三种结局</h3><p class="note" style="margin-top:12px">天府丰年　基本供水与获批追加订单都完成<br>芒种如约　完成基本供水，未完成追加订单<br>一季之憾　有基本缺口，或违规操作尚未纠正</p><small class="muted">两种成功结局都要求纠正所有违规操作。</small>','section'),'mappic')}
+function reset(){f=2;r=2;w='渠道淤积';fix=[];note='';go(1)}
+function go(i){cancelAnimationFrame(timer);if(i===2&&!valid()){return pop('秋水还未分完','<p>请先分完五滴水，平原和水库各至少两滴。</p>'+btn('回到秋季','go(1)'))}progress=0;flowing=false;level=0;drag=null;tab=i;render()}
+function render(){root.innerHTML=head()+[intro,allocation,winter,spring,report,cases][tab]();if(tab===3)paint()}
+function xy(e){const b=wrap.getBoundingClientRect();return [(e.clientX-b.left)/scale,(e.clientY-b.top)/scale]}
+document.addEventListener('pointerdown',e=>{
+ if(drag||$('.shade'))return
+ const d=e.target.closest('[data-drag]'),l=e.target.closest('#leverPad')
+ if(l&&!flowing){drag={lever:true,y:xy(e)[1],pid:e.pointerId};e.preventDefault()}
+ if(d){drag={k:+d.dataset.drag,pid:e.pointerId};root.insertAdjacentHTML('beforeend','<img id="ghost" class="ghost" src="'+assets.drop+'">');move(e);e.preventDefault()}
+})
+function move(e){
+ if(!drag||drag.pid!==e.pointerId)return
+ let [x,y]=xy(e)
+ if(drag.lever){if(progress===3)return;level=Math.max(0,Math.min(1,(y-drag.y)/124));drag.moved=drag.moved||Math.abs(y-drag.y)>7;paint()}
+ else if($('#ghost')){$('#ghost').style.left=x+'px';$('#ghost').style.top=y+'px'}
+}
+document.addEventListener('pointermove',move)
+document.addEventListener('pointerup',e=>{
+ if(!drag||drag.pid!==e.pointerId)return
+ let v=drag;drag=null
+ if(v.lever){if(!v.moved||level>=G.trigger)release();else{level=0;paint()}return}
+ $('#ghost')?.remove();const z=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-zone]');let [x,y]=xy(e)
+ let k=z?+z.dataset.zone:(x>377&&x<871&&y>370&&y<476)?0:(x>259&&x<520&&y>96&&y<219)?1:-1
+ if(k===2&&v.k!==2)change(v.k,-1);else if(k===0||k===1)change(k,1,v.k)
+})
+document.addEventListener('pointercancel',()=>{drag=null;$('#ghost')?.remove();if(tab===3&&!flowing){level=0;paint()}})
+let mode=0,caseStage=0;
+function events(i=0,state=0){mode=i;caseStage=state;cancelAnimationFrame(timer);flowing=false;tab=5;render()}
+function cases(){
+let issue=mode===1,correct=caseStage===2,bad=caseStage===1
+let prompt=issue?['我家的田都快干了，能不能先放一点水？','下游等水的田怎么断了水？','我明白了，先等调度室的回信。'][caseStage]:['多交一倍水费，能不能再给一滴水？','水滴退回来了，看来还得另外申请。','表送到了，等批复下来再安排。'][caseStage]
+let info=issue?['农户临时求水','下游出现缺水预警','调度室已收到需求'][caseStage]:['追加订单 · 多用一滴','暂不能追加供水','已受理 · 等待模拟批复'][caseStage]
+let msg=issue?['主渠正在给下游送水。旁边的支渠尚未收到调度指令。','支渠分走了原本送往下游的水。现在可以回到开闸前重新处理。','按现有水量和输水次序核查。收到新指令后才能调整送水安排。'][caseStage]:['春耕前要加做一批配件。工厂本年的计划用水额度已满。','多交水费不能代替申请。把文件送到窗口，看看下一步。','记录待批状态。到了春季，还要看批复、基本需求和剩余水量。'][caseStage]
+let op=(k,src,label,x,y,W,H,z='')=>'<button '+(caseStage===0?'data-case="'+k+'" onclick="events('+mode+','+k+')"':'disabled')+' class="abs col drag" style="'+at(x,y,W,H)+'">'+img(src,W,H-43)+'<span class="label box" style="'+bg('tag')+'">'+label+'</span></button>'
+return box('panel',9,85,214,613,profile()+'<div class="band">情境试用</div><div class="col" style="margin:17px 0">'+btn('紧急订单','events(0)',issue?'light':'primary',165)+btn('支渠求水','events(1)',issue?'primary':'light',165)+'</div><div class="band">眼前的情况</div><p class="note" style="margin:16px 3px">'+msg+'</p><p class="note muted">可拖动物件，也可直接点按。这里可以反复试。</p>','section')+
+box('',228,72,807,504,'<img class="full" src="'+assets[issue?'branch':correct?'counter':'factory']+'">'+box('',9,208,303,296,img(issue?'neighbor_plead':'manager',303,296))+
+(issue?'<button class="abs box drag" data-case="2" '+(caseStage?'disabled':'onclick="events(1,2)"')+' style="'+at(38,93,299,125)+bg('bubble')+'padding:0 16px 29px;text-align:left">'+prompt+'</button>'+op(1,'lever','支渠闸杆',453,237,174,98)+box('',609,19,177,141,img('station',124,90)+'<div class="box label" style="'+bg('tag')+'">调度室</div>','col','data-dest="2"'):box('card',38,97,304,100,prompt,'section')+
+box('tag',493,40,225,46,'农机配件厂','row','data-dest="1"')+
+(correct?box('',484,283,239,162,img('application',117,144)+img('seal',67,79),'row'):box('tray',345,356,439,128,'<div class="col" style="margin-left:auto;margin-right:15px" data-dest="2">'+img('counter',134,67)+'<small>办事窗口</small></div>','row')+op(1,'drop','额外水滴',366,366,108,102)+op(2,'application','申请书',481,366,113,102)))+
+(bad?box('btn_hot',404,149,343,57,img('ic_alert',30,30,'lit')+' '+(issue?'下游断流 · 模拟后果':'超出原计划 · 水滴退回'),'row dark stamp'):'')+
+(correct?box('btn_primary',354,154,391,56,info,'row dark stamp'):'') ,'mappic')+
+box('panel',1041,72,231,630,'<h3>'+img('book_closed',37)+' 治水法典</h3><div class="col" style="margin:28px auto 13px">'+img(issue?'ic_justice':'ic_permit',68)+'<h2>'+(issue?'违法有责':'用水有据')+'</h2></div><p style="margin:27px 1px">'+(caseStage?msg:'试完再看事情会怎样发展。')+'</p>'+btn('篇章预览','codex()','light',183),'section')+
+box('toast',226,580,809,123,'<div style="width:435px"><h3 class="'+(bad?'red':'jade')+'">'+info+'</h3><p class="note">'+(issue?'支渠农户':'企业代表')+'　'+prompt+'</p></div>'+btn(caseStage?'重新处理':'查看提示',caseStage?'events(mode,0)':'caseHint()','light',146)+btn(issue?'回到春灌':'下一件事',issue?'go(3)':'events(1)','primary',146),'row')
+}
+function caseHint(){pop('试试物件的作用','<p>'+(mode?'试着操作闸杆，或把求水气泡拖到调度室。':'可以把水滴拖到工厂牌子，也可以把申请书送到办事窗口。')+'</p>')}
+let obj=null
+document.addEventListener('pointerdown',e=>{
+ let el=e.target.closest('[data-case]');if(!el||caseStage||tab!==5)return
+ let [x,y]=xy(e);obj={key:+el.dataset.case,x,y,pid:e.pointerId,el}
+})
+document.addEventListener('pointermove',e=>{
+ if(!obj||obj.pid!==e.pointerId)return;let [x,y]=xy(e)
+ if(Math.hypot(obj.x-x,obj.y-y)<9)return
+ if(!$('#ghost'))root.insertAdjacentHTML('beforeend','<img id="ghost" class="ghost" src="'+assets[mode?(obj.key===1?'lever':'bubble'):(obj.key===1?'drop':'application')]+'">')
+ $('#ghost').style.left=x+'px';$('#ghost').style.top=y+'px'
+})
+document.addEventListener('pointerup',e=>{
+ if(!obj||obj.pid!==e.pointerId)return
+ let old=obj;obj=null;if(!$('#ghost'))return
+ $('#ghost').remove();let target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-dest]')
+ if(+(target?.dataset.dest)===old.key||mode===1&&old.key===1&&xy(e)[1]-old.y>44)events(mode,old.key)
+})
+document.addEventListener('pointercancel',()=>{obj=null})
+
+render()
+</script></html>

@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" preserveAspectRatio="none"><title>水滴光晕</title><defs><radialGradient id="r"><stop stop-color="#ffffe5"/><stop offset=".6" stop-color="#f5ce60" stop-opacity=".65"/><stop offset="1" stop-color="#ffde83" stop-opacity="0"/></radialGradient></defs><circle cx="64" cy="64" r="64" fill="url(#r)"/></svg>

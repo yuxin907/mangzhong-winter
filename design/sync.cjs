@@ -1,0 +1,7 @@
+const fs=require('node:fs'),path=require('node:path')
+const file=path.join(__dirname,'../index.html'), config=require('./rules.json'), source=fs.readFileSync(file,'utf8')
+const a=source.indexOf(',rules=')+7,b=source.indexOf(';\nconst $=',a)
+if(a<7||b<a)throw Error('未定位到内嵌配置')
+const fresh=source.slice(0,a)+JSON.stringify(config,null,2)+'\n'+source.slice(b)
+fs.writeFileSync(file,fresh)
+console.log('已同步样机数值')
