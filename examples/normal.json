@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "autumn": {
+    "plain": 2,
+    "reservoir": 3
+  },
+  "winter": {
+    "forecast": "normal",
+    "quota": 1,
+    "repairs": [
+      "dam"
+    ]
+  },
+  "spring": {
+    "pond": 1,
+    "water": 7,
+    "capacity": 3,
+    "hillNeed": 1,
+    "basicNeed": 5,
+    "feasible": true,
+    "spare": 2
+  },
+  "order": {
+    "status": "declined",
+    "firstAction": "decline",
+    "triedDirect": false,
+    "corrected": false
+  },
+  "codex": 3
+}

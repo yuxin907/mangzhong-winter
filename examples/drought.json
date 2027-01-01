@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "autumn": {
+    "plain": 3,
+    "reservoir": 2
+  },
+  "winter": {
+    "forecast": "drought",
+    "quota": 2,
+    "repairs": [
+      "canal",
+      "pipe"
+    ]
+  },
+  "spring": {
+    "pond": 0,
+    "water": 7,
+    "capacity": 5,
+    "hillNeed": 3,
+    "basicNeed": 7,
+    "feasible": true,
+    "spare": 0
+  },
+  "order": {
+    "status": "pending",
+    "firstAction": "apply",
+    "triedDirect": false,
+    "corrected": false
+  },
+  "codex": 3
+}

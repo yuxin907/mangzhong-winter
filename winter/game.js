@@ -435,7 +435,7 @@ function ending(){
     <p>水库蓄水 ${state.reservoir} 滴　　塘堰蓄水 ${c.pond} 滴<br>可用新水 ${c.water} 滴　　主渠上限 ${c.capacity} 滴</p>
     <p>工厂订单 · ${state.order==='pending'?'已报送，等待春季审批结果':'已放弃追加订单'}<br>治水法典 · 3 / 5</p>
     <small>${risk}</small><div class="configrow">${btn('endBook','治水法典')}${btn('export','保存春灌记录','primary')}${btn('endConfig','再试一次')}</div>
-    <div class="eyebrow">下一幕 · 春水告急</div></div>`,()=>{});
+    ${btn('enterSpring','进入春灌','primary')}</div>`,()=>{});
   window.dispatchEvent(new CustomEvent('mangzhong:winter-complete',{detail:data}));
 }
 function exportRecord(){
@@ -449,6 +449,7 @@ function newGame(){
   route('map');
 }
 function act(cmd,button){
+  if(cmd==='enterSpring'){location.href='../spring/index.html#winter='+encodeURIComponent(JSON.stringify(R.spring(state)));return}
   if(cmd==='close'){modalClose?.();return}
   if(cmd.startsWith('work-'))return work(cmd.slice(5));
   if(cmd.startsWith('rotate-')){
