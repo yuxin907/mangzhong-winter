@@ -33,8 +33,29 @@
     const north=lit.has(2)&&!!(b[2]&2),south=lit.has(8)&&!!(b[8]&2);
     return {lit,north,south,ready:north&&south};
   }
+  // 三块平原田的土壤含水量为游戏内观测值，首灌优先级随预报变化。
+  function moisture(s){
+    return {silt:[23,12,18],normal:[16,24,11],drought:[9,18,14]}[s.d.winter.forecast];
+  }
+  function migrate(s){
+    const ids=Array.isArray(s.fields)?s.fields:[];
+    if(new Set(ids).size!==s.plain||ids.length!==s.plain||!ids.every(i=>[0,1,2].includes(i)))s.fields=[0,1,2].slice(0,s.plain);
+    else s.fields=ids;
+    s.reserve=+(s.reserve===1);
+    s.undo=Array.isArray(s.undo)?s.undo.filter(i=>Number.isInteger(i)&&i>=0&&i<9).slice(-60):[];
+    if(s.plain>0||s.stage==='plain')s.opened=true;
+    s.v2=true;
+    return s;
+  }
+  function plantField(s,i){
+    if(![0,1,2].includes(i)||!s.opened||s.fields.includes(i)||!fill(s,'plain'))return false;
+    s.fields.push(i);return true;
+  }
+  function byDrought(s){
+    const m=moisture(s);return [0,1,2].sort((x,y)=>m[x]-m[y]);
+  }
   function fresh(data){
-    return {d:input(data),stage:'map',signed:false,plain:0,local:0,sent:0,request:'',tried:false,first:'',board:board(),solved:false,basic:0,extra:0,moves:0,hints:0};
+    return {fields:[],reserve:0,undo:[],v2:true,d:input(data),stage:'map',signed:false,plain:0,local:0,sent:0,request:'',tried:false,first:'',board:board(),solved:false,basic:0,extra:0,moves:0,hints:0};
   }
   function ledger(s){
     const {d}=s,c=d.spring,stock=d.autumn.reservoir+c.pond;
@@ -44,20 +65,41 @@
     const approved=d.order.status==='pending'&&c.feasible&&c.spare>0;
     const extra=approved&&count===8&&s.basic&&newLeft>0&&!lost&&!s.extra;
     const outcome=(count!==8||!s.basic||lost)?2:s.extra?0:1;
-    return {stock,cap,newLeft,hill,count,send,approved,extra,outcome,lost,chapter:s.first?5:s.plain===3?4:3};
+    const remaining=stock-s.local;
+    const pondLeft=Math.min(c.pond,Math.max(0,remaining));
+    const releasable=remaining-(s.reserve||0);
+    return {remaining,pondLeft,releasable,stock,cap,newLeft,hill,count,send,approved,extra,outcome,lost,chapter:s.first?5:s.plain===3?4:3};
   }
   function fill(s,op){
     const a=ledger(s);
     if(op==='plain'&&s.signed&&s.plain<3&&a.newLeft>0)s.plain++;
     else if(op==='advance'&&s.request==='priority'&&!s.sent&&a.newLeft>0&&a.cap>0){s.sent++;s.request='accepted'}
-    else if(op==='stock'&&s.local<a.stock)s.local++;
-    else if(op==='canal'&&s.solved&&a.send>0&&s.local===a.stock)s.sent++;
+    else if(op==='stock'&&a.releasable>0&&a.hill<5)s.local++;
+    else if(op==='canal'&&s.solved&&a.send>0&&a.releasable===0)s.sent++;
     else if(op==='basic'&&!s.basic&&a.newLeft>0)s.basic=1;
     else if(op==='extra'&&a.extra)s.extra=1;
     else return false;
     return true;
   }
+  // 先保障八块田与工厂基本线。不能满足时，保留一滴的方案仅供比较。
+  function plan(s,hold=0){
+    const l=ledger(s),release=l.remaining-hold,need=5-l.hill-release;
+    const left=l.newLeft-need-1;
+    const blocked=need>l.cap?'主渠还差 '+(need-l.cap)+' 滴运力':left<0?'基本生产将缺水':'';
+    return {release,need,left,blocked,extra:!blocked&&l.approved&&left>0&&!l.lost};
+  }
+  function rewind(s){
+    const v=fresh(s.d);
+    Object.assign(v,{stage:'request',opened:true,signed:true,plain:3,fields:s.fields.slice(),legacyFields:s.legacyFields,replayed:true});
+    return v;
+  }
+  function medals(s){
+    const seq=byDrought(s);
+    return [{title:'察墒',note:'三块田按从干到湿的顺序灌溉',won:!s.legacyFields&&s.plain===3&&seq.every((x,i)=>s.fields[i]===x)},
+      {title:'当先',note:'首次就将农户请求交给调度室',won:s.first==='apply'},
+      {title:'巧匠',note:'不用提示接通双渠，或靠蓄水免去拼闸',won:!s.hints&&(s.solved||ledger(s).hill===5)}];
+  }
   const endings=['天府丰年','芒种如约','一季之憾'];
-  root.Spring={input,demo,fresh,ledger,fill,trace,rotate,board,solved,endings};
+  root.Spring={plan,rewind,medals,moisture,byDrought,migrate,plantField,input,demo,fresh,ledger,fill,trace,rotate,board,solved,endings};
 })(typeof window==='undefined'?globalThis:window)
 

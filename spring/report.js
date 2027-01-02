@@ -26,7 +26,7 @@ async function saveReport(data,scene,art,notify,show){
    const x=i%2?633:94,y=770+109*Math.floor(i/2);
    c.fillStyle='#c9bb7559';c.fillRect(x,y-42,466,1);write(k,x,y,26,gold);write(v,x,y+46,31);
  });
- write('调度札记',94,1234,31,gold,700);para(data.conflict+'。'+data.idea,1299);
+ write('调度札记',94,1234,31,gold,700);para((data.journal||'')+' '+data.idea,1299);
  write('都江堰灌区    ·    秋分水    冬修渠    春护田',94,1435,25,gold);
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
  show(URL.createObjectURL(blob),'芒种之前-'+data.title+'-治水记录.png');
